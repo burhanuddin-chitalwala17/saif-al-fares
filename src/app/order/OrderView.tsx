@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
@@ -21,7 +20,7 @@ export function OrderView() {
       <section className="section ivory">
         <div className="container center narrow">
           <h1 className="h-md">Order not found</h1>
-          <Link href="/shop" className="btn btn-dark">
+          <Link href="/shop" className="btn btn-primary">
             Continue shopping
           </Link>
         </div>
@@ -39,7 +38,7 @@ export function OrderView() {
     <section className="section ivory">
       <div className="container confirm">
         <div className="confirm-head">
-          <Image src="/brand/mark-gold.png" alt="" width={84} height={58} className="tinted-mark" />
+          <span className="mark mark-lg" aria-hidden />
           <span className="eyebrow">{paid ? "Payment received" : "Order received"}</span>
           <h1 className="h-md">Thank you, {order.customer.name.split(" ")[0]}.</h1>
           <p>
@@ -71,6 +70,12 @@ export function OrderView() {
                 {order.customer.address}, {order.customer.city}, {order.customer.country}
               </dd>
             </div>
+            {order.gift?.wrap && (
+              <div>
+                <dt>Gift wrap</dt>
+                <dd>Yes{order.gift.note ? <span className="muted"> · &ldquo;{order.gift.note}&rdquo;</span> : null}</dd>
+              </div>
+            )}
             <div>
               <dt>Payment</dt>
               <dd>

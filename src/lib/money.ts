@@ -4,7 +4,8 @@ import { currencies, type CurrencyCode } from "@/config/site";
 export function toLocal(usd: number, code: CurrencyCode): number {
   const c = currencies[code];
   const raw = usd * c.rate;
-  return Math.ceil(raw / c.round) * c.round;
+  // small epsilon so 50 AED → USD → AED stays 50, not 51
+  return Math.ceil(raw / c.round - 1e-6) * c.round;
 }
 
 export function formatMoney(amount: number, code: CurrencyCode): string {

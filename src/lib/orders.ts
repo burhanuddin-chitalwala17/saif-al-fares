@@ -7,6 +7,7 @@ export type Order = {
   items: { name: string; size: string; qty: number; unit: number; total: number }[];
   subtotal: number;
   customer: { name: string; email: string; phone: string; country: string; city: string; address: string; note: string };
+  gift?: { wrap: boolean; note: string };
   payment: { method: "online" | "whatsapp"; status: "paid" | "pending"; reference?: string; demo?: boolean };
 };
 

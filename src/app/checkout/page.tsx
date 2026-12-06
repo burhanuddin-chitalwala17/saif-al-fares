@@ -20,7 +20,7 @@ declare global {
 
 export default function CheckoutPage() {
   const router = useRouter();
-  const { lines, subtotal, currency, clear } = useStore();
+  const { lines, subtotal, currency, clear, gift } = useStore();
   const [method, setMethod] = useState<"online" | "whatsapp">("online");
   const [busy, setBusy] = useState(false);
   const [demoOpen, setDemoOpen] = useState<null | (() => void)>(null);
@@ -41,10 +41,10 @@ export default function CheckoutPage() {
     return (
       <section className="section ivory">
         <div className="container center narrow">
-          <Image src="/brand/mark-gold.png" alt="" width={80} height={56} className="tinted-mark" />
+          <span className="mark mark-lg" aria-hidden />
           <h1 className="h-md">Your bag is empty</h1>
           <p>Add a fragrance to continue to checkout.</p>
-          <Link href="/shop" className="btn btn-dark">
+          <Link href="/shop" className="btn btn-primary">
             Discover the collection
           </Link>
         </div>
@@ -59,6 +59,7 @@ export default function CheckoutPage() {
     items: lines.map((l) => ({ name: l.name, size: l.line.size, qty: l.line.qty, unit: l.unit, total: l.total })),
     subtotal,
     customer: form,
+    gift: gift.wrap ? gift : undefined,
     payment: { method, status, reference, demo },
   });
 
@@ -76,6 +77,7 @@ export default function CheckoutPage() {
         `Hello Saif Al Fares, I'd like to place order ${o.id}:\n\n` +
         o.items.map((i) => `• ${i.qty} × ${i.name} (${i.size}) — ${formatMoney(i.total, currency)}`).join("\n") +
         `\n\nTotal: ${formatMoney(o.subtotal, currency)}\nName: ${form.name}\nPhone: ${form.phone}\nDeliver to: ${form.address}, ${form.city}, ${form.country}` +
+        (gift.wrap ? `\nGift wrap: yes${gift.note ? ` — note: "${gift.note}"` : ""}` : "") +
         (form.note ? `\nNote: ${form.note}` : "");
       window.open(waLink(msg), "_blank", "noopener,noreferrer");
       finish(o);
@@ -95,7 +97,7 @@ export default function CheckoutPage() {
         customizations: {
           title: "Saif Al Fares",
           description: `Order ${txRef}`,
-          logo: `${window.location.origin}/brand/mark-gold.png`,
+          logo: `${window.location.origin}/icon-192.png`,
         },
         callback: (res: { status: string; transaction_id?: number }) => {
           modal.close();
@@ -203,7 +205,7 @@ export default function CheckoutPage() {
               {lines.map((l) => (
                 <li key={l.line.slug + l.line.size}>
                   <div className="thumb">
-                    <Image src={l.image} alt="" width={64} height={64} style={l.tint ? { filter: l.tint } : undefined} />
+                    <Image src={l.image} alt="" width={64} height={64} />
                     <span className="thumb-qty">{l.line.qty}</span>
                   </div>
                   <div className="grow">
@@ -218,6 +220,12 @@ export default function CheckoutPage() {
               <span>Subtotal</span>
               <span>{formatMoney(subtotal, currency)}</span>
             </div>
+            {gift.wrap && (
+              <div className="row-between muted">
+                <span>Gift wrap</span>
+                <span>Complimentary</span>
+              </div>
+            )}
             <div className="row-between muted">
               <span>Delivery</span>
               <span>Confirmed after order</span>
@@ -226,7 +234,7 @@ export default function CheckoutPage() {
               <span>Total</span>
               <strong>{formatMoney(subtotal, currency)}</strong>
             </div>
-            <button className={`btn btn-block ${method === "online" ? "btn-dark" : "btn-wa"}`} disabled={busy}>
+            <button className={`btn btn-block ${method === "online" ? "btn-primary" : "btn-wa"}`} disabled={busy}>
               {method === "online" ? (
                 <>Pay {formatMoney(subtotal, currency)}</>
               ) : (
@@ -245,7 +253,7 @@ export default function CheckoutPage() {
       {demoOpen && (
         <div className="modal-wrap" role="dialog" aria-label="Demo payment">
           <div className="modal">
-            <Image src="/brand/mark-gold.png" alt="" width={64} height={45} className="tinted-mark" />
+            <span className="mark mark-lg" aria-hidden />
             <h2>Demo payment</h2>
             <p>
               This is the demo store, so no real payment is taken. With the client&rsquo;s Flutterwave key, the real secure
@@ -257,7 +265,7 @@ export default function CheckoutPage() {
                 Cancel
               </button>
               <button
-                className="btn btn-dark"
+                className="btn btn-primary"
                 onClick={() => {
                   const done = demoOpen;
                   setDemoOpen(null);

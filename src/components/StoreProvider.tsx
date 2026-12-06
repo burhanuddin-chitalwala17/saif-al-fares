@@ -19,7 +19,13 @@ type Store = {
   clear: () => void;
   count: number;
   subtotal: number; // in local currency
-  lines: { line: CartLine; name: string; image: string; tint?: string; unit: number; total: number }[];
+  lines: { line: CartLine; name: string; image: string; unit: number; total: number }[];
+  gift: { wrap: boolean; note: string };
+  setGift: (g: { wrap: boolean; note: string }) => void;
+  searchOpen: boolean;
+  setSearchOpen: (o: boolean) => void;
+  toast: string | null;
+  notify: (msg: string) => void;
   drawerOpen: boolean;
   setDrawerOpen: (o: boolean) => void;
 };
@@ -28,6 +34,7 @@ const Ctx = createContext<Store | null>(null);
 
 const CART_KEY = "saf.cart";
 const CUR_KEY = "saf.currency";
+const GIFT_KEY = "saf.gift";
 
 function read<T>(key: string, fallback: T): T {
   try {
@@ -48,9 +55,21 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [cart, setCart] = useState<CartLine[]>([]);
   const [ready, setReady] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [gift, setGiftState] = useState({ wrap: false, note: "" });
+  const [toast, setToast] = useState<string | null>(null);
+  const notify = useCallback((msg: string) => {
+    setToast(msg);
+    window.setTimeout(() => setToast((t) => (t === msg ? null : t)), 2600);
+  }, []);
+  const setGift = useCallback((g: { wrap: boolean; note: string }) => {
+    setGiftState(g);
+    write(GIFT_KEY, g);
+  }, []);
 
   useEffect(() => {
     setCart(read<CartLine[]>(CART_KEY, []));
+    setGiftState(read(GIFT_KEY, { wrap: false, note: "" }));
     const saved = read<CurrencyCode | null>(CUR_KEY, null);
     if (saved && currencies[saved]) setCurrencyState(saved);
     else {
@@ -102,7 +121,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       const s = p?.sizes.find((x) => x.label === line.size);
       if (!p || !s) return [];
       const unit = local(s.priceUsd);
-      return [{ line, name: p.name, image: p.images[0], tint: p.images[0].includes("box") ? undefined : p.tint, unit, total: unit * line.qty }];
+      return [{ line, name: p.name, image: p.images[0], unit, total: unit * line.qty }];
     });
     return {
       currency,
@@ -113,14 +132,23 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       add,
       setQty,
       remove,
-      clear: () => setCart([]),
+      clear: () => {
+        setCart([]);
+        setGift({ wrap: false, note: "" });
+      },
       count: cart.reduce((n, l) => n + l.qty, 0),
       subtotal: lines.reduce((n, l) => n + l.total, 0),
       lines,
       drawerOpen,
       setDrawerOpen,
+      gift,
+      setGift,
+      searchOpen,
+      setSearchOpen,
+      toast,
+      notify,
     };
-  }, [currency, cart, drawerOpen, setCurrency, add, setQty, remove]);
+  }, [currency, cart, drawerOpen, gift, searchOpen, toast, setCurrency, add, setQty, remove, setGift, notify]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

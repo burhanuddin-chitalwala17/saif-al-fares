@@ -59,3 +59,40 @@ export const ChatIcon = ({ size = 26, className }: P) => (
     <path d="M8 9h8M8 12h5" />
   </svg>
 );
+
+export const SearchIcon = ({ size = 21, className }: P) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" className={className} aria-hidden>
+    <circle cx="10.5" cy="10.5" r="6.5" />
+    <path d="M15.5 15.5 20 20" />
+  </svg>
+);
+
+export const GiftIcon = ({ size = 20, className }: P) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" className={className} aria-hidden>
+    <path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13" />
+    <path d="M12 7c-1.5-3-5-3.5-5-1.5S10 7 12 7Zm0 0c1.5-3 5-3.5 5-1.5S14 7 12 7Z" />
+  </svg>
+);
+
+export const CheckIcon = ({ size = 18, className }: P) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className={className} aria-hidden>
+    <path d="M5 12.5 10 17l9-10" />
+  </svg>
+);
+
+/** Eight-point star from Arabic geometric ornament, used as a quiet divider. */
+export const StarMark = ({ size = 14, className }: P) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden>
+    <path d="M12 1l2.6 5.1L20 4l-2.1 5.4L23 12l-5.1 2.6L20 20l-5.4-2.1L12 23l-2.6-5.1L4 20l2.1-5.4L1 12l5.1-2.6L4 4l5.4 2.1z" />
+  </svg>
+);
+
+/** Five-petal flower for the Bloom theme. */
+export const Petal = ({ size = 40, className }: P) => (
+  <svg width={size} height={size} viewBox="0 0 40 40" fill="currentColor" className={className} aria-hidden>
+    {[0, 72, 144, 216, 288].map((r) => (
+      <ellipse key={r} cx="20" cy="11" rx="6" ry="10" transform={`rotate(${r} 20 20)`} opacity=".85" />
+    ))}
+    <circle cx="20" cy="20" r="3.4" fill="#fff" opacity=".7" />
+  </svg>
+);
