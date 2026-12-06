@@ -3454,3 +3454,14 @@ main {
     padding: 6px;
   }
 }
+/* Bigger invisible tap area for the small card links on touch screens */
+.card-cta {
+  position: relative;
+}
+@media (pointer: coarse) {
+  .card-cta::before {
+    content: "";
+    position: absolute;
+    inset: -12px -10px;
+  }
+}
