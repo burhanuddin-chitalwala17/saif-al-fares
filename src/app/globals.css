@@ -1770,7 +1770,7 @@ main {
 }
 [data-theme="fresh"] .finder-band {
   background: transparent;
-  padding-top: 0;
+  padding-top: clamp(48px, 6vw, 80px);
 }
 [data-theme="fresh"] .finder-band-inner {
   background: linear-gradient(120deg, #e8f4f1, #fff7ea);
