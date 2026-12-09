@@ -99,6 +99,7 @@ export function ProductView({ slug }: { slug: string }) {
           <ul className="attrs">
             {p.alcoholFree && <li>Alcohol-free</li>}
             <li>Long-lasting</li>
+            <li>Made in the UAE</li>
             {p.for && <li>{p.for === "Unisex" ? "Unisex" : `For ${p.for.toLowerCase()}`}</li>}
             {fams.map((f) => (
               <li key={f.id}>

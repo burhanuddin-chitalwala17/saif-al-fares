@@ -29,7 +29,7 @@ export default function Home() {
               <h1>
                 The art of <em>royal</em> scent.
               </h1>
-              <p className="rh-sub">Long-lasting, alcohol-free perfumes and attars, delivered to your door across Africa.</p>
+              <p className="rh-sub">Long-lasting, alcohol-free perfumes and attars, made in the UAE and delivered across Africa.</p>
               <div className="row-gap">
                 <Link href="/shop" className="btn btn-primary">
                   Explore the collection
@@ -48,8 +48,8 @@ export default function Home() {
                   <dd>alcohol in our oils</dd>
                 </div>
                 <div>
-                  <dt>4</dt>
-                  <dd>African currencies</dd>
+                  <dt>UAE</dt>
+                  <dd>made in the Emirates</dd>
                 </div>
               </dl>
             </div>
@@ -163,8 +163,8 @@ export default function Home() {
               </li>
               <li>
                 <span className="num">03</span>
-                <h3>Delivered across Africa</h3>
-                <p>Pay in your own currency by card, mobile money or transfer. We confirm delivery with you on WhatsApp.</p>
+                <h3>Made in the UAE</h3>
+                <p>Composed and bottled in the Emirates, in the Arabian tradition of oud, musk and amber.</p>
               </li>
             </ol>
           </div>
@@ -294,7 +294,7 @@ export default function Home() {
               <strong>Affordable</strong> luxury, every day
             </p>
             <p>
-              <strong>Delivered across Africa</strong> confirmed with you on WhatsApp
+              <strong>Made in UAE</strong> for the world
             </p>
           </div>
         </section>

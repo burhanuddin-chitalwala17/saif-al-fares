@@ -45,8 +45,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     category: p.line,
     offers: {
       "@type": "Offer",
-      priceCurrency: "USD",
-      price: s.priceUsd.toFixed(2),
+      priceCurrency: "AED",
+      price: (s.priceUsd * 3.6725).toFixed(2),
       availability: p.soldOut ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
     },
   };

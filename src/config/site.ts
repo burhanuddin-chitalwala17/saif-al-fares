@@ -1,13 +1,13 @@
 // Central store configuration. Everything a non-developer may want to change lives here
 // (or in the matching NEXT_PUBLIC_* environment variable on Vercel).
 
-export type CurrencyCode = "NGN" | "GHS" | "KES" | "ZAR" | "USD";
+export type CurrencyCode = "NGN" | "GHS" | "KES" | "ZAR" | "AED" | "USD";
 
 export const site = {
   name: "Saif Al Fares",
   nameAr: "سيف الفارس",
   tagline: "The Art of Royal Scent",
-  usp: "Long-lasting, alcohol-free perfumes and attars, delivered across Africa.",
+  usp: "Long-lasting, alcohol-free perfumes. Made in the UAE for the world.",
   description:
     "Saif Al Fares — luxury perfumes and attars crafted in the Arabian tradition. Shop online with secure payment, or order on WhatsApp.",
 
@@ -34,6 +34,7 @@ export const currencies: Record<
   GHS: { label: "₵ GHS", country: "Ghana", locale: "en-GH", rate: 15.5, round: 5 },
   KES: { label: "KSh KES", country: "Kenya", locale: "en-KE", rate: 129, round: 50 },
   ZAR: { label: "R ZAR", country: "South Africa", locale: "en-ZA", rate: 18.2, round: 10 },
+  AED: { label: "AED", country: "United Arab Emirates", locale: "en-AE", rate: 3.6725, round: 1 },
   USD: { label: "$ USD", country: "International", locale: "en-US", rate: 1, round: 1 },
 };
 
@@ -43,6 +44,7 @@ export const timezoneCurrency: Record<string, CurrencyCode> = {
   "Africa/Accra": "GHS",
   "Africa/Nairobi": "KES",
   "Africa/Johannesburg": "ZAR",
+  "Asia/Dubai": "AED",
 };
 
 export const countries = [
@@ -55,6 +57,7 @@ export const countries = [
   "Rwanda",
   "Côte d'Ivoire",
   "Senegal",
+  "United Arab Emirates",
   "Cameroon",
   "Other",
 ];

@@ -52,7 +52,7 @@ export function Footer() {
         <span>
           © {new Date().getFullYear()} Saif Al Fares · <span lang="ar">{site.nameAr}</span>
         </span>
-        <span>Delivered across Africa · Order online or on WhatsApp</span>
+        <span>Made in the UAE for the world</span>
       </div>
     </footer>
   );
