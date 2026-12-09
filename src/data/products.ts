@@ -1,5 +1,6 @@
 // Product catalogue: the client's real range (from saifalfares.com), curated for the storefront demo.
-// Prices are entered in AED (the house currency) and stored in USD for conversion at display time.
+// Prices come from the client's price list (entered in AED) and are stored in USD;
+// shoppers only ever see their local African currency or USD.
 // Moves to a database + admin panel in phase 2.
 
 export type Category = "perfume" | "acqua" | "oils" | "oud" | "gifts";

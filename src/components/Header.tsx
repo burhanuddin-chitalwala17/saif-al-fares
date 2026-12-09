@@ -33,8 +33,8 @@ export function Header() {
     <>
       <div className="announce">
         <div className="announce-track">
-          <span>Long-lasting · Alcohol-free · Made in the UAE</span>
-          <span className="hide-sm">Delivered across Africa</span>
+          <span>Delivered across Africa</span>
+          <span className="hide-sm">Card · Mobile money · M-Pesa · Bank transfer</span>
           <span className="hide-sm">Order online or on WhatsApp</span>
         </div>
       </div>
